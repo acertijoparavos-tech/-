@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página Críptica</title>
+<style>
+  body {
+    font-family: 'Courier New', monospace;
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    text-align: center;
+    margin-top: 100px;
+  }
+  input, button {
+    font-size: 18px;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+  }
+  button {
+    background-color: #444;
+    color: #f0f0f0;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #666;
+  }
+  #contenido {
+    display: none;
+    margin-top: 50px;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<h1>Introduzca la contraseña</h1>
+<input type="password" id="pass" placeholder="Contraseña">
+<button onclick="verificar()">Entrar</button>
+
+<div id="contenido">
+  <h2>Me encontraste</h2>
+  <p>No sos tan tonto como parece. Aquí tenés tu próximo acertijo:</p>
+  <p>"Rey del cielo que no es rey,<br>
+  mi corona brilla aunque no me veas.<br>
+  Fuerza y orgullo en cada paso,<br>
+  quien siga mi rastro hallará su llama."</p>
+</div>
+
+<script>
+function verificar() {
+  const contraseña = "ENIGMA"; // Contraseña correcta
+  const input = document.getElementById("pass").value.toUpperCase();
+
+  if(input === contraseña) {
+    document.getElementById("contenido").style.display = "block";
+  } else {
+    alert("Contraseña incorrecta");
+  }
+}
+</script>
+
+</body>
+</html>
